@@ -1,8 +1,9 @@
 import { type FC } from "react";
 import { Card, Ratio, Spinner } from "react-bootstrap";
 import "./RenderServerUnitCard.css";
+import { publicAsset } from "../modules/publicAsset";
 
-const DEFAULT_IMAGE = "/default-image.png";
+const DEFAULT_IMAGE = publicAsset("default-image.png");
 
 interface RenderServerUnitCardProps {
   processor?: string;
@@ -47,7 +48,7 @@ export const RenderServerUnitCard: FC<RenderServerUnitCardProps> = ({
       </Card.Body>
 
       <Card.Footer className="unitCardFooter">
-        <img className="unitCardLike" src="/blue-like.png" alt="Лайки" />
+        <img className="unitCardLike" src={publicAsset("blue-like.png")} alt="Лайки" />
         <span>{likes_number ?? 0}</span>
 
         {is_mine && (
@@ -64,7 +65,7 @@ export const RenderServerUnitCard: FC<RenderServerUnitCardProps> = ({
             {deleting ? (
               <Spinner animation="border" size="sm" />
             ) : (
-              <img src="/trash.png" alt="Удалить" />
+              <img src={publicAsset("trash.png")} alt="Удалить" />
             )}
           </button>
         )}

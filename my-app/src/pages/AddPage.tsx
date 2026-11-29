@@ -6,9 +6,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { ROUTES } from "../Routes";
 import { createDraft, getDraft, publishDraft } from "../slices/draftSlice";
 import { type AppDispatch } from "../store";
+import { publicAsset } from "../modules/publicAsset";
 
-const DEFAULT_IMAGE = "/default-image.png";
-const DEFAULT_VIDEO = "/default-video.mp4";
+const DEFAULT_IMAGE = publicAsset("default-image.png");
+const DEFAULT_VIDEO = publicAsset("default-video.mp4");
 
 // Выбранный файл и URL для его предпросмотра. Старый URL освобождается при смене файла
 const useFilePreview = () => {

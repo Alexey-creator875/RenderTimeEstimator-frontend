@@ -8,8 +8,9 @@ import { UnitSidebar } from "../components/UnitSidebar";
 import { ROUTES } from "../Routes";
 import { getRenderServerUnit, likeRenderServerUnit } from "../slices/renderServerUnitsSlice";
 import { type AppDispatch } from "../store";
+import { publicAsset } from "../modules/publicAsset";
 
-const DEFAULT_VIDEO = "/default-video.mp4";
+const DEFAULT_VIDEO = publicAsset("default-video.mp4");
 
 export const DetailPage: FC = () => {
   const { id } = useParams();

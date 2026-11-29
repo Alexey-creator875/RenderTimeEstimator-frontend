@@ -1,6 +1,7 @@
 import "./UnitSidebar.css";
 import { type FC } from "react";
 import { Button, Image, Spinner, Stack } from "react-bootstrap";
+import { publicAsset } from "../modules/publicAsset";
 
 interface ItemProps {
   icon: string;
@@ -35,13 +36,13 @@ export const UnitSidebar: FC<Props> = ({ likes, isLiked, canLike, onLike, cores,
       onClick={onLike}
     >
       <SidebarItem
-        icon={isLiked ? "/like_filled.png" : "/like.png"}
+        icon={publicAsset(isLiked ? "like_filled.png" : "like.png")}
         alt="Лайки"
         value={likes}
       />
     </Button>
-    <SidebarItem icon="/cores.png" alt="Ядра" value={cores} />
-    <SidebarItem icon="/RAM.png" alt="Память" value={`${ram} ГБ`} />
+    <SidebarItem icon={publicAsset("cores.png")} alt="Ядра" value={cores} />
+    <SidebarItem icon={publicAsset("RAM.png")} alt="Память" value={`${ram} ГБ`} />
     <Button
       variant="link"
       className="unitSidebarNext"
@@ -51,7 +52,7 @@ export const UnitSidebar: FC<Props> = ({ likes, isLiked, canLike, onLike, cores,
       {loading ? (
         <Spinner animation="border" variant="light" />
       ) : (
-        <Image className="unitSidebarIcon" src="/next.png" alt="Далее" />
+        <Image className="unitSidebarIcon" src={publicAsset("next.png")} alt="Далее" />
       )}
     </Button>
   </Stack>

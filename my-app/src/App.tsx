@@ -8,7 +8,7 @@ import { AddPage } from "./pages/AddPage";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/RenderTimeEstimator-frontend">
       <Routes>
         <Route element={<AppLayout />}>
           <Route path={ROUTES.LIST} element={<RenderServerUnitPage />} />

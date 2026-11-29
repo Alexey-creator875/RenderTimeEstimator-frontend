@@ -8,6 +8,7 @@ import axios from "axios";
 import { useSelector, useDispatch } from "react-redux"
 import { setAuthenticatedAction } from "../slices/userSlice"
 import { resetFilterAction } from "../slices/renderServerUnitsSlice"
+import { publicAsset } from "../modules/publicAsset";
 
 export const TabBar: FC = () => {
   const isAuth = useSelector((s: any) => s.user.isAuthenticated)
@@ -62,25 +63,25 @@ export const TabBar: FC = () => {
     <Navbar fixed="bottom" className="tabBar">
       <Nav className="tabBarNav">
         <Nav.Link active={isDetail} onClick={goToDetail}>
-          <img className="tabBarIcon" src="/home.png" alt="Лента" />
+          <img className="tabBarIcon" src={publicAsset("home.png")} alt="Лента" />
         </Nav.Link>
         <Nav.Link active={isAdd} disabled={!isAuth} onClick={() => navigate(ROUTES.ADD)}>
-          <img className="tabBarIcon" src="/add.png" alt="Добавление" />
+          <img className="tabBarIcon" src={publicAsset("add.png")} alt="Добавление" />
         </Nav.Link>
         <Nav.Link active={isList} onClick={goToList}>
-          <img className="tabBarIcon" src="/grid.png" alt="Плитка" />
+          <img className="tabBarIcon" src={publicAsset("grid.png")} alt="Плитка" />
         </Nav.Link>
         {isAuth ? (
           <Nav.Link disabled={loggingOut} onClick={handleLogout}>
             {loggingOut ? (
               <Spinner animation="border" size="sm" />
             ) : (
-              <img className="tabBarIcon" src="/logout.png" alt="Выход" />
+              <img className="tabBarIcon" src={publicAsset("logout.png")} alt="Выход" />
             )}
           </Nav.Link>
         ) : (
           <Nav.Link active={isLogin} onClick={() => navigate(ROUTES.LOGIN)}>
-            <img className="tabBarIcon" src="/auth.png" alt="Вход" />
+            <img className="tabBarIcon" src={publicAsset("auth.png")} alt="Вход" />
           </Nav.Link>
         )}
       </Nav>
