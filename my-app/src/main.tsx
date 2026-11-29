@@ -17,3 +17,12 @@ root.render(
     </Provider>
   </React.StrictMode>,
 )
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}serviceWorker.js`)
+      .then(() => console.log("Service worker registered"))
+      .catch((error: unknown) => console.error("Service worker not registered", error));
+  });
+}
