@@ -1,6 +1,6 @@
 {
-  "name": "Оценка времени рендера",
-  "short_name": "RenderTime",
+  "name": "Серверы для рендеринга",
+  "short_name": "RenderServerUnits",
   "start_url": "/RenderTimeEstimator-frontend/",
   "scope": "/RenderTimeEstimator-frontend/",
   "display": "standalone",
