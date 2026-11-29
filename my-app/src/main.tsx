@@ -4,6 +4,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import App from './App.tsx'
 import './index.css'
 import { Provider } from 'react-redux'
+import { registerSW } from 'virtual:pwa-register'
 import store from './store'
 
 const root = ReactDOM.createRoot(
@@ -18,11 +19,6 @@ root.render(
   </React.StrictMode>,
 )
 
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register(`${import.meta.env.BASE_URL}serviceWorker.js`)
-      .then(() => console.log("Service worker registered"))
-      .catch((error: unknown) => console.error("Service worker not registered", error));
-  });
+if ('serviceWorker' in navigator) {
+  registerSW({ immediate: true })
 }
