@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import fs from 'node:fs'
+import path from 'node:path'
 
 export default defineConfig({
   plugins: [
@@ -38,6 +40,10 @@ export default defineConfig({
   ],
   base: "/RenderTimeEstimator-frontend/",
   server: {
+    https: {
+      key: fs.readFileSync(path.resolve(import.meta.dirname, 'cert.key')),
+      cert: fs.readFileSync(path.resolve(import.meta.dirname, 'cert.crt')),
+    },
     proxy: {
       "/api": {
         target: "http://host.docker.internal:8080",
