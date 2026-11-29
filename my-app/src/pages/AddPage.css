@@ -33,6 +33,7 @@
 
 .formGroup input,
 .formGroup textarea {
+  min-width: 0;
   padding: 12px 14px;
   border: 1px solid #ccc;
   border-radius: 10px;
@@ -92,14 +93,13 @@
   flex-direction: column;
   gap: 6px;
   width: 100%;
-  max-width: 200px;
-  margin: 0 auto;
 }
 
 .mediaLabel {
   display: block;
   position: relative;
   width: 100%;
+  max-height: 40vh;
   border-radius: 12px;
   overflow: hidden;
   background: #f0f0f0;
@@ -144,4 +144,22 @@
   font-weight: 600;
   color: #333;
   text-align: center;
+}
+
+@media (min-width: 768px) {
+  .addPage {
+    padding: 24px;
+  }
+
+  .mediaSection {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .mediaUpload {
+    flex: 1 1 0;
+    min-width: 0;
+  }
 }

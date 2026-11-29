@@ -1,7 +1,7 @@
 import "./RenderServerUnitsPage.css";
 import { type FC, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Container, Col, Row, Spinner } from "react-bootstrap";
+import { Col, Container, Row, Spinner } from "react-bootstrap";
 import { RamFilter } from "../components/RamFilter";
 import { ROUTES } from "../Routes";
 import { RenderServerUnitCard } from "../components/RenderServerUnitCard";
@@ -46,7 +46,7 @@ const RenderServerUnitsPage: FC = () => {
   };
 
   return (
-    <Container className="unitsPage">
+    <Container fluid className="unitsPage">
       <RamFilter
         min={MIN_RAM}
         minValue={minValue}
@@ -73,9 +73,9 @@ const RenderServerUnitsPage: FC = () => {
           <h1>Ничего не найдено</h1>
         </div>
       ) : (
-        <Row xs={2} className="g-3">
+        <Row className="unitsRow g-0">
           {items.map((item: any) => (
-            <Col key={item.id}>
+            <Col key={item.id} className="unitsColumn">
               <RenderServerUnitCard
                 onClick={() => handleCardClick(item.id)}
                 onDelete={() => handleDelete(item.id)}

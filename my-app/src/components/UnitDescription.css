@@ -6,6 +6,7 @@
   align-items: flex-start;
   gap: 4px;
   min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0 -20px -20px;
   padding: 48px 20px 20px;
   color: #fff;
@@ -44,7 +45,8 @@
 
 .unitDescriptionText.expanded {
   display: block;
-  overflow: visible;
+  max-height: 35vh;
+  overflow: auto;
 }
 
 .unitDescription .unitDescriptionToggle {
@@ -54,4 +56,17 @@
   font-weight: 700;
   color: #fff;
   text-decoration: none;
+}
+
+@media (min-width: 768px), (max-height: 520px) {
+  .unitDescription {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  .unitDescription::before {
+    display: none;
+  }
 }

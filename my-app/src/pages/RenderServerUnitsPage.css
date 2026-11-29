@@ -1,6 +1,42 @@
-.unitsPage {
+.unitsPage.container-fluid {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 16px;
+  padding: 16px clamp(0px, calc((100% - 300px) / 2), 16px);
+}
+
+.unitsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.unitsRow > .unitsColumn {
+  flex: 0 1 100%;
+  min-width: min(300px, 100%);
+}
+
+/* 2 карточки по 300px + 16px между ними + 32px по краям */
+@media (min-width: 648px) {
+  .unitsRow > .unitsColumn {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
+/* 3 карточки по 300px + 32px между ними + 32px по краям */
+@media (min-width: 964px) {
+  .unitsRow > .unitsColumn {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 460px) {
+  .unitsPage .ramFilterRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .unitsPage .ramSlider {
+    flex: 0 0 40px;
+  }
 }

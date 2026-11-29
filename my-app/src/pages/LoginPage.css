@@ -1,5 +1,5 @@
 .loginPage {
-  padding: 48px 24px;
+  padding: 32px 16px;
 }
 
 .loginTitle {
@@ -15,4 +15,10 @@
   width: 100%;
   background: #007aff;
   border-color: #007aff;
+}
+
+@media (min-width: 768px) {
+  .loginPage {
+    padding: 64px 24px;
+  }
 }

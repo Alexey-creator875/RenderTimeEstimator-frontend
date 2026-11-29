@@ -1,9 +1,5 @@
 .tabBar {
-  left: 50%;
-  right: auto;
-  transform: translateX(-50%);
   width: 100%;
-  max-width: 390px;
   height: 64px;
   padding: 0;
   background: #fff;
