@@ -75,11 +75,17 @@ export interface HandlerRenderServerUnitResponse {
 }
 
 export interface HandlerRenderServerUnitsResponse {
+  /** @example 10 */
+  limit?: number;
   /** @example "128" */
   max?: string;
   /** @example "8" */
   min?: string;
+  /** @example 1 */
+  page?: number;
   renderServerUnits?: HandlerRenderServerUnitListItem[];
+  /** @example 110000 */
+  total?: number;
 }
 
 export interface HandlerLoginReq {
@@ -304,7 +310,7 @@ export class Api<
       }),
 
     /**
-     * @description Возвращает опубликованные услуги. Фильтр по RAM: параметры min и max нужно передавать вместе, без них возвращаются все услуги. Доступно без авторизации.
+     * @description Возвращает страницу опубликованных услуг. Для фильтрации по RAM передайте min и max вместе. Доступно без авторизации.
      *
      * @tags RenderServerUnits
      * @name RenderServerUnitsList
@@ -317,6 +323,19 @@ export class Api<
         min?: number;
         /** Максимальный объём RAM */
         max?: number;
+        /**
+         * Номер страницы
+         * @min 1
+         * @default 1
+         */
+        page?: number;
+        /**
+         * Размер страницы
+         * @min 1
+         * @max 100
+         * @default 10
+         */
+        limit?: number;
       },
       params: RequestParams = {},
     ) =>

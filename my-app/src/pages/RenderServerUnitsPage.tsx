@@ -3,6 +3,7 @@ import { type FC, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Col, Container, Row, Spinner } from "react-bootstrap";
 import { RamFilter } from "../components/RamFilter";
+import { Pagination } from "../components/Pagination";
 import { ROUTES } from "../Routes";
 import { RenderServerUnitCard } from "../components/RenderServerUnitCard";
 import { useDispatch, useSelector } from "react-redux";
@@ -11,26 +12,41 @@ import {
   MAX_RAM,
   setMinValueAction,
   setMaxValueAction,
+  setCurrentPageAction,
   getRenderServerUnits,
   deleteRenderServerUnit,
 } from "../slices/renderServerUnitsSlice";
-import { type AppDispatch } from "../store";
+import { type AppDispatch, type RootState } from "../store";
 
 const RenderServerUnitsPage: FC = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { minValue, maxValue, items, loading, error, deletingId } = useSelector(
-    (s: any) => s.renderServerUnits
-  );
+  const {
+    minValue,
+    maxValue,
+    items,
+    loading,
+    error,
+    deletingId,
+    currentPage,
+    totalPages,
+  } = useSelector((state: RootState) => state.renderServerUnits);
 
   const navigate = useNavigate();
 
-  // при открытии страницы загружаем список с учётом сохранённого фильтра
   useEffect(() => {
     dispatch(getRenderServerUnits());
-  }, [dispatch]);
+  }, [dispatch, currentPage]);
+
+  const handlePageChange = (page: number) => {
+    dispatch(setCurrentPageAction(page));
+  };
 
   const handleSearch = () => {
-    dispatch(getRenderServerUnits());
+    if (currentPage === 1) {
+      dispatch(getRenderServerUnits());
+    } else {
+      dispatch(setCurrentPageAction(1));
+    }
   };
 
   const handleDelete = (renderServerUnitId?: number) => {
@@ -73,19 +89,29 @@ const RenderServerUnitsPage: FC = () => {
           <h1>Ничего не найдено</h1>
         </div>
       ) : (
-        <Row className="unitsRow g-0">
-          {items.map((item: any) => (
-            <Col key={item.id} className="unitsColumn">
-              <RenderServerUnitCard
-                onClick={() => handleCardClick(item.id)}
-                onDelete={() => handleDelete(item.id)}
-                deleting={deletingId === item.id}
-                deleteDisabled={deletingId !== null}
-                {...item}
-              />
-            </Col>
-          ))}
-        </Row>
+        <>
+          <Row className="unitsRow g-0">
+            {items.map((item) => (
+              <Col key={item.id} className="unitsColumn">
+                <RenderServerUnitCard
+                  onClick={() => handleCardClick(item.id)}
+                  onDelete={() => handleDelete(item.id)}
+                  deleting={deletingId === item.id}
+                  deleteDisabled={deletingId !== null}
+                  {...item}
+                />
+              </Col>
+            ))}
+          </Row>
+
+          <div className="d-flex justify-content-center">
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          </div>
+        </>
       )}
     </Container>
   );

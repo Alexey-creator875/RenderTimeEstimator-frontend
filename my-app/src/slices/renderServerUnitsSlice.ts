@@ -1,8 +1,10 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../store";
 import { api } from "../api";
 import {
     type HandlerRenderServerUnitDetail,
     type HandlerRenderServerUnitListItem,
+    type HandlerRenderServerUnitsResponse,
 } from "../api/Api";
 import { RENDER_SERVER_UNITS_MOCK } from "../modules/mock";
 import { withProxyMedia } from "../modules/mediaUrl";
@@ -10,6 +12,7 @@ import { setAuthenticatedAction } from "./userSlice";
 
 export const MIN_RAM = 8;
 export const MAX_RAM = 128;
+const PAGE_LIMIT = 10;
 
 interface RenderServerUnitsState {
     minValue: number;
@@ -17,6 +20,8 @@ interface RenderServerUnitsState {
     items: HandlerRenderServerUnitListItem[];
     loading: boolean;
     error: string | null;
+    currentPage: number;
+    totalPages: number;
     // карточка ленты
     current: HandlerRenderServerUnitDetail | null;
     currentLoading: boolean;
@@ -31,6 +36,8 @@ const initialState: RenderServerUnitsState = {
     items: [],
     loading: false,
     error: null,
+    currentPage: 1,
+    totalPages: 0,
     current: null,
     currentLoading: false,
     currentError: null,
@@ -44,26 +51,42 @@ const filterMock = (minValue: number, maxValue: number) =>
     );
 
 // Загрузка списка серверов с учётом фильтра из store
-export const getRenderServerUnits = createAsyncThunk(
+export const getRenderServerUnits = createAsyncThunk<
+    HandlerRenderServerUnitsResponse,
+    void,
+    { state: RootState; rejectValue: string }
+>(
     "renderServerUnits/getRenderServerUnits",
     async (_, { getState, rejectWithValue }) => {
-        const state = getState() as {
-            user: { isAuthenticated: boolean };
-            renderServerUnits: RenderServerUnitsState;
-        };
-        const { minValue, maxValue } = state.renderServerUnits;
+        const state = getState();
+        const { minValue, maxValue, currentPage } = state.renderServerUnits;
 
         try {
             // secure: true — отправляем токен (если он есть), чтобы бэкенд вернул is_mine
             const response = await api.api.renderServerUnitsList(
-                { min: minValue, max: maxValue },
+                {
+                    min: minValue,
+                    max: maxValue,
+                    page: currentPage,
+                    limit: PAGE_LIMIT,
+                },
                 { secure: true }
             );
-            return (response.data.renderServerUnits ?? []).map(withProxyMedia);
+            return {
+                ...response.data,
+                renderServerUnits: (response.data.renderServerUnits ?? []).map(withProxyMedia),
+            };
         } catch {
             // Если бэкенд недоступен, гостю показываем mock-данные
             if (!state.user.isAuthenticated) {
-                return filterMock(minValue, maxValue);
+                const filtered = filterMock(minValue, maxValue);
+                const offset = (currentPage - 1) * PAGE_LIMIT;
+                return {
+                    renderServerUnits: filtered.slice(offset, offset + PAGE_LIMIT),
+                    total: filtered.length,
+                    page: currentPage,
+                    limit: PAGE_LIMIT,
+                };
             }
             return rejectWithValue("Ошибка при загрузке данных");
         }
@@ -145,9 +168,13 @@ const renderServerUnitsSlice = createSlice({
         setMaxValue(state, {payload}) {
             state.maxValue = payload
         },
+        setCurrentPage(state, action: PayloadAction<number>) {
+            state.currentPage = action.payload
+        },
         resetFilter(state) {
             state.minValue = MIN_RAM
             state.maxValue = MAX_RAM
+            state.currentPage = 1
         },
     },
     extraReducers: (builder) => {
@@ -163,7 +190,8 @@ const renderServerUnitsSlice = createSlice({
             })
             .addCase(getRenderServerUnits.fulfilled, (state, action) => {
                 state.loading = false;
-                state.items = action.payload;
+                state.items = action.payload.renderServerUnits ?? [];
+                state.totalPages = Math.ceil((action.payload.total ?? 0) / PAGE_LIMIT);
             })
             .addCase(getRenderServerUnits.rejected, (state, action) => {
                 state.loading = false;
@@ -217,6 +245,7 @@ const renderServerUnitsSlice = createSlice({
 export const {
     setMinValue: setMinValueAction,
     setMaxValue: setMaxValueAction,
+    setCurrentPage: setCurrentPageAction,
     resetFilter: resetFilterAction,
 } = renderServerUnitsSlice.actions
 
