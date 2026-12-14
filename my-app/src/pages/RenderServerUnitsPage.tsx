@@ -90,6 +90,12 @@ const RenderServerUnitsPage: FC = () => {
         </div>
       ) : (
         <>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+
           <Row className="unitsRow g-0">
             {items.map((item) => (
               <Col key={item.id} className="unitsColumn">
@@ -103,14 +109,6 @@ const RenderServerUnitsPage: FC = () => {
               </Col>
             ))}
           </Row>
-
-          <div className="d-flex justify-content-center">
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-            />
-          </div>
         </>
       )}
     </Container>

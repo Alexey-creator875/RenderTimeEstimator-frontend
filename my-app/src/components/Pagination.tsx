@@ -16,43 +16,38 @@ export const Pagination: FC<PaginationProps> = ({
         return null;
     }
 
-    const items = [];
-
-    const startPage = Math.max(1, currentPage - 2);
-    const endPage = Math.min(totalPages, currentPage + 2);
-
-    for (let number = startPage; number <= endPage; number++) {
-        items.push(
-            <BootstrapPagination.Item
-                key={number}
-                active={number === currentPage}
-                onClick={() => onPageChange(number)}
-            >
-                {number}
-            </BootstrapPagination.Item>
-        );
-    }
-
     return (
-        <BootstrapPagination className="mb-0">
+        <BootstrapPagination className="mb-0 justify-content-center">
             <BootstrapPagination.First
+                aria-label="Первая страница"
                 onClick={() => onPageChange(1)}
                 disabled={currentPage === 1}
             />
 
             <BootstrapPagination.Prev
+                aria-label="Предыдущая страница"
                 onClick={() => onPageChange(currentPage - 1)}
                 disabled={currentPage === 1}
             />
 
-            {items}
+            <li className="page-item" aria-current="page">
+                <span className="page-link px-2 text-body pe-none">{currentPage}</span>
+            </li>
+            <li className="page-item">
+                <span className="page-link px-2 text-body pe-none">из</span>
+            </li>
+            <li className="page-item">
+                <span className="page-link px-2 text-body pe-none">{totalPages}</span>
+            </li>
 
             <BootstrapPagination.Next
+                aria-label="Следующая страница"
                 onClick={() => onPageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
             />
 
             <BootstrapPagination.Last
+                aria-label="Последняя страница"
                 onClick={() => onPageChange(totalPages)}
                 disabled={currentPage === totalPages}
             />
